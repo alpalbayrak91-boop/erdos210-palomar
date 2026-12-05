@@ -1,0 +1,225 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 210: Kelly-Moser 3n/7 Ordinary-Line Bound, Divergence, Linear Growth, and f(7) = 3"
+  description: >-
+    Lean 4 formalization of the Kelly-Moser (1958) ordinary-line theorem, sharp
+    seven-point witness, divergence, and linear asymptotics for Erdős Problem 210
+    on the minimum number f(n) of ordinary lines (lines passing through exactly
+    two points) determined by n noncollinear points in the Euclidean plane. Using
+    a generic affine-chart and simplicial-cone double-counting proof in R^3
+    without Euler's polyhedral formula, topology, or trigonometry, this
+    repository proves all four Kelly-Moser and linear-growth statements in
+    FormalConjectures/ErdosProblems/210.lean: Motzkin's divergence theorem
+    Tendsto f atTop atTop (Erdos210.erdos_210.parts.i), the Kelly-Moser theorem
+    3 * n <= 7 * f n for all n >= 3 (Erdos210.erdos_210.lower_bound), the sharp
+    seven-point equality f 7 = 3 obtained directly from the 3n/7 lower bound at
+    n = 7 and Kelly-Moser's seven-point configuration
+    (Erdos210.erdos_210.variants.seven), and the linear growth estimate
+    f(n) = Theta(n) combining Kelly-Moser with the near-pencil upper bound
+    (Erdos210.erdos_210.parts.ii).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "52C30", "05B30"]
+
+sources:
+  - title: "On the number of ordinary lines determined by n points"
+    authors:
+      - "Leroy M. Kelly"
+      - "William O. J. Moser"
+    id: "doi:10.4153/CJM-1958-024-6"
+    type: "article"
+    location: "Canadian Journal of Mathematics 10 (1958), 210-219, Theorem 3.1"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Original proof of f(n) >= 3n/7 for n >= 3 (Erdos210.erdos_210.lower_bound)
+      and construction of the seven-point configuration with three ordinary lines
+      giving f(7) = 3 (Erdos210.erdos_210.variants.seven), from which divergence
+      f(n) -> infinity and the lower half of f(n) = Theta(n) follow.
+  - title: "Geometric Graphs and Arrangements: Some Chapters from Combinatorial Geometry"
+    authors:
+      - "Stefan Felsner"
+    id: "doi:10.1007/978-3-322-80303-0"
+    type: "book"
+    location: "Section 5.2 (Lemmas 5.6, 5.7, 5.8, and Theorem 5.9, pp. 72-76)"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Provides the projective-duality attachment and cone-minimization proof of
+      Kelly-Moser's 3n/7 theorem. Our Lean 4 development adapts Lemmas 5.6-5.8
+      into pure three-dimensional linear algebra via homogeneous lifts lift3,
+      simplicial cones InConeSharp, barycentric height descent, and a generic
+      affine chart hyperplane Pi_W avoiding parallel lines, eliminating all
+      topological arrangement infrastructure and Euler's formula.
+  - title: "The lines and planes connecting the points of a finite set"
+    authors:
+      - "Theodore S. Motzkin"
+    id: "doi:10.1090/S0002-9947-1951-0041447-9"
+    type: "article"
+    location: "Transactions of the American Mathematical Society 70 (1951), 451-464"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      First established that f(n) -> infinity as n -> infinity
+      (Erdos210.erdos_210.parts.i); here deduced directly from the stronger
+      Kelly-Moser bound 3 * n <= 7 * f n.
+  - title: "FormalConjectures/ErdosProblems/210.lean in google-deepmind/formal-conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/ErdosProblems/210.lean"
+    type: "formalization"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      The notation R^2, EuclideanGeometry.ordinaryLines, Erdos210.f, and the
+      four theorem statements Erdos210.erdos_210.parts.i,
+      Erdos210.erdos_210.lower_bound, Erdos210.erdos_210.variants.seven, and
+      Erdos210.erdos_210.parts.ii in Challenge.lean and Solution.lean are copied
+      verbatim from this repository.
+  - title: "Erdős Problem 210"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/210"
+    type: "web page"
+    relationship: "other"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Problem catalogue entry summarizing Motzkin (1951), Kelly-Moser (1958),
+      Csima-Sawyer (1993), and Green-Tao (2013).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Uses FormalConjecturesForMathlib/Geometry/OrdinaryLines.lean and
+      FormalConjectures/ErdosProblems/210.lean (Apache-2.0) verbatim for R^2,
+      EuclideanGeometry.ordinaryLines, Erdos210.f, and all four target theorem
+      declarations in Challenge.lean.
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "independent"
+    note: >-
+      src/latest/ErdosProblems/Erdos210.lean in plby/lean-proofs formalizes a
+      weaker n / 10 closest-line lower bound (ten_mul_ordinaryCount_ge_card) and
+      divergence against custom Point and ordinaryMinimum definitions (repository
+      has no open-source license), without formalizing Kelly-Moser's sharp 3n/7
+      theorem. Zero code was copied from plby/lean-proofs: the present
+      formalization is written independently from scratch against
+      FormalConjectures' sInf-based Erdos210.f and proves the sharp Kelly-Moser
+      bound 3 * n <= 7 * f n together with parts.i, parts.ii, and variants.seven.
+  - id: "PALOMAR-2026-12-05-000042"
+    relationship: "supersedes"
+    note: >-
+      Earlier entry https://github.com/alpalbayrak91-boop/erdos210-seven-palomar
+      (https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000042&version=1)
+      by the same author (Apache-2.0), which proved f 7 = 3 via finite n <= 7
+      case analysis. Here f 7 = 3 (Erdos210.erdos_210.variants.seven) follows
+      directly by instantiating the general Kelly-Moser lower bound
+      3 * n <= 7 * f n at n = 7 alongside the seven-point upper-bound witness.
+
+status:
+  scope: >-
+    Proves all four Kelly-Moser and linear-growth statements in
+    FormalConjectures/ErdosProblems/210.lean: Erdos210.erdos_210.parts.i
+    (Tendsto f atTop atTop), Erdos210.erdos_210.lower_bound (3 * n <= 7 * f n
+    for all n >= 3), Erdos210.erdos_210.variants.seven (f 7 = 3), and
+    Erdos210.erdos_210.parts.ii (f(n) = Theta(n)). Later refinements by
+    Csima-Sawyer (6n/13 for n >= 8) and Green-Tao (n/2 for large n) remain
+    outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos210.erdos_210.parts.i"
+      file: "Solution.lean"
+    - declaration: "Erdos210.erdos_210.lower_bound"
+      file: "Solution.lean"
+    - declaration: "Erdos210.erdos_210.variants.seven"
+      file: "Solution.lean"
+    - declaration: "Erdos210.erdos_210.parts.ii"
+      file: "Solution.lean"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "Gemini (Google)"]
+      framework: "Gemini web app in Task mode (proof development) and Claude Code (independent compilation and comparator checks)"
+      tool_setup: >-
+        AI coding agents designed the Euler-free 3D projective-cone and generic
+        affine-chart adaptation of Felsner Section 5.2, wrote the modular Lean 4
+        development (Defs, DegenerateLines, KellyMoserCore, ConeGlue, ConeBasis,
+        ConeSideFree, ConeLemma56, ChartW, Lemma57, MainGlue), and verified all
+        four declarations against Challenge.lean with lake comparator (Lean,
+        NanoDa, and con-ron kernels) on Lean v4.37.0-rc1. No human edited the
+        Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human asked the agents to formalize the Kelly-Moser 3n/7 bound,
+        divergence, linear growth, and f(7) = 3 statements of Erdős Problem 210
+        in formal-conjectures as a unified Palomar package.
+  spend_usd: "not tracked"
+  notes: >-
+    Produced by AI coding agents and mechanically verified by Lean, NanoDa, and
+    con-ron via lake comparator. The human author directed the work and is
+    responsible for the repository, without line-by-line manual proof review.
+
+fidelity:
+  divergences: >-
+    None in the statements: R^2, EuclideanGeometry.ordinaryLines, Erdos210.f,
+    and all four theorem declarations match FormalConjectures/ErdosProblems/210.lean
+    character-for-character (importing Mathlib directly instead of
+    FormalConjecturesUtil).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements were compared textually with FormalConjectures/ErdosProblems/210.lean.
+    lake comparator from Lean v4.37.0-rc1 accepted Solution against Challenge
+    across all three kernels (Lean default kernel, NanoDa, and con-ron), and
+    every theorem depends only on propext, Classical.choice, and Quot.sound.
+
+alignment:
+  namespace: "Erdos210"
+  statements:
+    - source: "Motzkin (1951); FormalConjectures/ErdosProblems/210.lean"
+      lean: "Erdos210.erdos_210.parts.i"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+    - source: "Kelly and Moser (1958), Theorem 3.1; FormalConjectures/ErdosProblems/210.lean"
+      lean: "Erdos210.erdos_210.lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+    - source: "Kelly and Moser (1958); FormalConjectures/ErdosProblems/210.lean"
+      lean: "Erdos210.erdos_210.variants.seven"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+    - source: "Kelly and Moser (1958) and near-pencil upper bound; FormalConjectures/ErdosProblems/210.lean"
+      lean: "Erdos210.erdos_210.parts.ii"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Leroy M. Kelly, William O. J. Moser, Theodore S. Motzkin, and Stefan
+  Felsner; google-deepmind/formal-conjectures; Thomas Bloom's erdosproblems.com.

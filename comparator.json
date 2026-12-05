@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos210.erdos_210.parts.i",
+    "Erdos210.erdos_210.lower_bound",
+    "Erdos210.erdos_210.variants.seven",
+    "Erdos210.erdos_210.parts.ii"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
