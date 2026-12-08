@@ -1,0 +1,57 @@
+{
+  "paket_kodu": "STRAT-AF3797A0BA",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "tarih_utc": "2026-12-08T21:12:00Z",
+  "maliyet_usd": 0.0,
+  "upstream_210_lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/main/FormalConjectures/ErdosProblems/210.lean",
+    "bytes": 16764,
+    "lines": 395,
+    "sha256": "f9431b77545ea1cd4f67bf05af58967108ad18516b0de227357a8b71390e43a8",
+    "standalone_sandbox_probe": {
+      "tool": "hub_sandbox_lean",
+      "job_id": "STRAT-AF3797A0BA-upstream210-probe",
+      "lean_version": "4.37.0-rc1",
+      "exit_code": 1,
+      "reason": "unknown module prefix 'FormalConjecturesUtil' (not installed in standalone hub_sandbox_lean)"
+    }
+  },
+  "palomar_m1_m5_pure_init": {
+    "file": "Erdos210/PalomarM1M5PureInit.lean",
+    "tool": "hub_sandbox_lean",
+    "job_id": "STRAT-AF3797A0BA-palomar-m1m5-v3",
+    "lean_version": "4.37.0-rc1",
+    "exit_code": 0,
+    "stderr": "",
+    "sorry_count": 0,
+    "decide_theorems": [
+      "witness3_valid", "witness4_valid", "witness5_valid", "witness6_valid",
+      "witness7_km_valid", "witness8_b8_valid", "witness9_cpsat_valid", "witness12_b12_valid"
+    ],
+    "universal_theorems_no_decide_count": 21,
+    "axioms_verified": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "cpsat_counterexample_search": {
+    "environment": "local VM sandbox (Python 3.11.2, ortools 9.14.6206); Colab Pro/Ultra not directly reachable from agent session",
+    "total_counterexamples_found": 0,
+    "grid_5x5_km_n3_12": "ALL 10 INFEASIBLE (n=3..12, <=0.12s each)",
+    "grid_5x5_cs_n8_12": "ALL 5 INFEASIBLE (n=8..12, <=0.11s each)",
+    "grid_7x7_km_n3_12": "n=3..11 INFEASIBLE (9/10); n=12 UNKNOWN at 12s limit (0 counterexamples)",
+    "grid_7x7_cs_n8_12": "n=8..10 INFEASIBLE (3/5); n=11..12 UNKNOWN at 12s limit (0 counterexamples)",
+    "melchior_barrier_n9": "t2=3, t3=11 satisfies pair-cover C(9,2)=36 and Melchior t2>=3, yet 3 < ceil(27/7)=4",
+    "sharp_integer_witnesses_verified_n": [3, 4, 5, 6, 7, 8, 9, 12]
+  },
+  "unittest_result": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "tests_run": 3,
+    "status": "OK",
+    "elapsed_s": 0.263
+  },
+  "open_lemmas_in_upstream_210_lean": [
+    "Erdos210.erdos_210.variants.csima_sawyer (6 * n <= 13 * f n, n >= 8)",
+    "Erdos210.erdos_210.variants.green_tao (eventually n <= 2 * f n)",
+    "Erdos210.erdos_210.variants.green_tao_odd (eventually Odd n -> 3 * (n / 4) <= f n)",
+    "Erdos210.erdos_210.variants.even_upper_bound (eventually Even n -> 2 * f n <= n)"
+  ]
+}
